@@ -18,13 +18,36 @@
 .how{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.how .card{padding:18px}.step{font-size:11px;font-weight:800;color:var(--blue);letter-spacing:.1em}.how h3{font-size:14px;margin:7px 0 4px;color:var(--navy)}.how p{font-size:12px;color:var(--muted);margin:0}
 footer{margin-top:28px;text-align:center;color:#8b96a7;font-size:11px}
 @media(max-width:760px){.shell{padding:18px 13px 40px}.hero{padding:23px 18px}.inputgrid{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(3,1fr)}.evidence{grid-template-columns:1fr}.how{grid-template-columns:1fr}.topnote{display:none}.card{padding:19px}.price{font-size:39px}}
+
+/* Christmas refresh: evergreen, cranberry red, and warm white */
+:root{--navy:#123d27;--blue:#b51f2b;--blue2:#fff0f0;--ink:#17251c;--muted:#657469;--line:#e5ece6;--bg:#fbfdfb;--green:#147443;--greenbg:#eaf6ed;--red:#b51f2b;--redbg:#fff0f0;--amber:#8a6117;--amberbg:#fff7e6}
+body{background:radial-gradient(ellipse at 8% 2%,#eaf5eb 0,transparent 28%),radial-gradient(ellipse at 95% 8%,#fff0f0 0,transparent 25%),var(--bg);color:var(--ink)}
+.shell{max-width:1160px;padding-top:24px}
+.top{padding:13px 18px;margin-bottom:22px;background:#fff;border:1px solid #e8eee8;border-radius:18px;box-shadow:0 8px 24px #123d270b}
+.brand{color:#123d27;font-size:23px;letter-spacing:-.04em}.brandmark{background:#b51f2b;border-radius:12px;box-shadow:0 4px 10px #b51f2b30}
+.topnote{color:#55705d}.topnote:before{content:"✦  ";color:#b51f2b}
+.hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#fff 0%,#f3faf4 68%,#fff4f3 100%);border:1px solid #dce9dd;border-radius:26px;box-shadow:0 12px 34px #123d2710}
+.hero:after{content:"❄  ✦  ❄";position:absolute;right:26px;top:20px;color:#b51f2b;opacity:.16;font-size:27px;letter-spacing:13px;pointer-events:none}
+.eyebrow{color:#147443}.eyebrow:before{content:"🎄  ";letter-spacing:0}
+h1{color:#123d27}h1 em,h1 strong{color:#b51f2b}.sub{color:#52665a}
+.field label{color:#345640}.field input{border-color:#d6e3d8;border-radius:13px}.field input:focus{border-color:#147443;box-shadow:0 0 0 3px #1474431c}
+.btn{border-radius:13px;font-weight:750}.primary{background:#b51f2b;box-shadow:0 5px 13px #b51f2b30}.primary:hover{background:#951923}.secondary{color:#145b35;border-color:#cfe0d2;background:#f8fcf8}.secondary:hover{background:#eaf6ed;border-color:#9fc9a9}
+.hint{color:#657469}.sectionhead h2{color:#123d27}.sectionhead span{color:#6b7c70}
+.card{border-color:#e1ebe2;box-shadow:0 7px 22px #123d270a;border-radius:19px}.how .card{transition:transform .18s ease,box-shadow .18s ease}.how .card:hover{transform:translateY(-3px);box-shadow:0 12px 26px #123d2712}
+.step{color:#b51f2b}.how h3{color:#123d27}.how p{color:#657469}
+.productname{color:#657469}.price{color:#123d27}.pill.red{background:#fff0f0;color:#a51d28}.pill.green{background:#eaf6ed;color:#12683b}.pill.amber{background:#fff7e6;color:#8a6117}
+.metric,.evidence div{background:#f1f7f1}.metric strong,.evidence b{color:#123d27}.cardtitle,.explain h2{color:#123d27}.dot{background:#147443}.dot.gray{background:#b51f2b}
+.icon{background:#eaf6ed;color:#147443}.bottomline{background:#edf7ef;color:#174f30}.bottomline b{color:#123d27}
+.disclaimer{border-color:#d9e5db;background:#fffdf8;color:#66756a}
+footer{padding:18px;border-radius:16px;background:#b51f2b;color:#fff;font-size:12px;letter-spacing:.02em}
+@media(max-width:760px){.top{padding:12px 14px}.hero:after{font-size:18px;right:10px}.brand{font-size:20px}}
 </style>
 </head>
 <body>
 <div class="shell">
-<header class="top"><div class="brand"><div class="brandmark">✓</div>SaleCheck</div><div class="topnote">Independent price-history analysis · Consumer-first shopping</div></header>
+<header class="top"><div class="brand"><div class="brandmark">✓</div>SaleCheck</div><div class="topnote">Holiday price-checking · Shop smart. Save confidently.</div></header>
 <section class="hero">
-<div class="eyebrow">Shop smarter · Public consumer preview</div><h1>Is this sale real?</h1><p class="sub">Explore how SaleCheck evaluates a discount using price history and plain-language evidence.</p>
+<div class="eyebrow">Holiday shopping · Public consumer preview</div><h1>Don’t get fooled by <em>holiday deals!</em></h1><p class="sub">Check the price history, see the evidence, and shop the season with confidence.</p>
 <div class="inputgrid">
  <div class="field"><label for="product">Product name (demo label)</label><input id="product" placeholder="Enter a product name" value="Digital Air Fryer"></div>
  <div class="field"><label for="current">Example current price ($)</label><input id="current" type="number" min="0" step=".01" value="89.99"></div>
@@ -32,7 +55,7 @@ footer{margin-top:28px;text-align:center;color:#8b96a7;font-size:11px}
 </div>
 <div class="actions"><button class="btn primary" id="check">Check this sale <span aria-hidden="true">→</span></button><button class="btn secondary" id="sample">Load sample analysis</button></div>
 <div class="hint"><b>Demo data:</b> Your entered prices are tested against an illustrative 90-day sample history, not the named product. SaleCheck does not yet look up products or retrieve live retailer prices.</div>
-<div class="sectionhead" style="margin:24px 0 10px"><h2 style="font-size:16px">Example deals to check</h2><span>Illustrative prices · Select to load a demo</span></div>
+<div class="sectionhead" style="margin:24px 0 10px"><h2 style="font-size:16px">🎁 Popular holiday deals to check</h2><span>Illustrative prices · Select to load a demo</span></div>
 <div class="how" style="grid-template-columns:repeat(2,1fr)">
  <article class="card"><div class="step">30% OFF · EXAMPLE DEAL</div><h3>Coffee maker</h3><p>Example current price $69.99 · Example reference price $99.99</p><button class="btn secondary" type="button" data-product="Coffee maker" data-current="69.99" data-reference="99.99">Analyze coffee maker</button></article>
  <article class="card"><div class="step">25% OFF · EXAMPLE DEAL</div><h3>Headphones</h3><p>Example current price $59.99 · Example reference price $79.99</p><button class="btn secondary" type="button" data-product="Headphones" data-current="59.99" data-reference="79.99">Analyze headphones</button></article>
@@ -73,7 +96,7 @@ footer{margin-top:28px;text-align:center;color:#8b96a7;font-size:11px}
  <article class="card"><div class="step">02 · CONTEXT</div><h3>Test the reference price</h3><p>Check how often the product actually sold near the advertised “original” price.</p></article>
  <article class="card"><div class="step">03 · EXPLAIN</div><h3>Show the shopper why</h3><p>Summarize the median, lowest price, time at each price, and the size of the claimed discount.</p></article>
 </section>
-<footer>SaleCheck public preview · Illustrative data only · No retailer affiliation</footer>
+<footer>🎄 SaleCheck · Shop smart. Save confidently. &nbsp; · &nbsp; Trusted analysis · Your privacy matters · Smarter shopping</footer>
 </div>
 <script>
 const sample = (()=>{let a=[];for(let i=0;i<90;i++){let p= i<57?79.99:(i<63?149.99:(i<70?89.99:84.99)); if(i===70||i===71||i===72)p=79.99; a.push({day:i,price:p});}return a;})();
