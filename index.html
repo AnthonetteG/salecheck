@@ -24,14 +24,14 @@ footer{margin-top:28px;text-align:center;color:#8b96a7;font-size:11px}
 <div class="shell">
 <header class="top"><div class="brand"><div class="brandmark">✓</div>SaleCheck</div><div class="topnote">Independent price-history analysis · Consumer-first shopping</div></header>
 <section class="hero">
-<div class="eyebrow">Shop smarter</div><h1>Is this sale real?</h1><p class="sub">Check the price history before you buy. See what the discount label leaves out.</p>
+<div class="eyebrow">Shop smarter · Public consumer preview</div><h1>Is this sale real?</h1><p class="sub">Explore how SaleCheck evaluates a discount using price history and plain-language evidence.</p>
 <div class="inputgrid">
- <div class="field"><label for="product">Product name or product link</label><input id="product" placeholder="Paste a product link or enter a name" value="Digital Air Fryer"></div>
- <div class="field"><label for="current">Current price ($)</label><input id="current" type="number" min="0" step=".01" value="89.99"></div>
- <div class="field"><label for="compare">Advertised original price ($)</label><input id="compare" type="number" min="0" step=".01" value="149.99"></div>
+ <div class="field"><label for="product">Product name (demo label)</label><input id="product" placeholder="Enter a product name" value="Digital Air Fryer"></div>
+ <div class="field"><label for="current">Example current price ($)</label><input id="current" type="number" min="0" step=".01" value="89.99"></div>
+ <div class="field"><label for="compare">Advertised reference price ($)</label><input id="compare" type="number" min="0" step=".01" value="149.99"></div>
 </div>
 <div class="actions"><button class="btn primary" id="check">Check this sale <span aria-hidden="true">→</span></button><button class="btn secondary" id="sample">Load sample analysis</button></div>
-<div class="hint">For this prototype, enter prices manually or load the sample. Live retailer price retrieval is not connected.</div>
+<div class="hint"><b>Demo data:</b> Your entered prices are tested against an illustrative 90-day sample history, not the named product. SaleCheck does not yet look up products or retrieve live retailer prices.</div>
 </section>
 <section class="results show" id="results" aria-live="polite">
 <div class="grid">
@@ -45,9 +45,9 @@ footer{margin-top:28px;text-align:center;color:#8b96a7;font-size:11px}
   </div>
  </article>
  <article class="card">
-  <h2 class="cardtitle">90-day price history</h2><div class="muted">Illustrative daily price trend for the sample product</div>
+  <h2 class="cardtitle">Illustrative 90-day price history</h2><div class="muted">Fixed demo series · Not verified prices for the product named above</div>
   <div class="chartwrap"><svg id="chart" class="chart" viewBox="0 0 620 260" role="img" aria-label="Historical product price chart"></svg></div>
-  <div class="legend"><span><i class="dot"></i>Observed price</span><span><i class="dot gray"></i>Advertised original price</span></div>
+  <div class="legend"><span><i class="dot"></i>Illustrative sample price</span><span><i class="dot gray"></i>Advertised original price</span></div>
  </article>
 </div>
 <article class="card explain">
@@ -67,7 +67,7 @@ footer{margin-top:28px;text-align:center;color:#8b96a7;font-size:11px}
  <article class="card"><div class="step">02 · CONTEXT</div><h3>Test the reference price</h3><p>Check how often the product actually sold near the advertised “original” price.</p></article>
  <article class="card"><div class="step">03 · EXPLAIN</div><h3>Show the shopper why</h3><p>Summarize the median, lowest price, time at each price, and the size of the claimed discount.</p></article>
 </section>
-<footer>SaleCheck prototype · Sample data only · No retailer affiliation</footer>
+<footer>SaleCheck public preview · Illustrative data only · No retailer affiliation</footer>
 </div>
 <script>
 const sample = (()=>{let a=[];for(let i=0;i<90;i++){let p= i<57?79.99:(i<63?149.99:(i<70?89.99:84.99)); if(i===70||i===71||i===72)p=79.99; a.push({day:i,price:p});}return a;})();
