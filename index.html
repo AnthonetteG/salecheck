@@ -32,6 +32,12 @@ footer{margin-top:28px;text-align:center;color:#8b96a7;font-size:11px}
 </div>
 <div class="actions"><button class="btn primary" id="check">Check this sale <span aria-hidden="true">→</span></button><button class="btn secondary" id="sample">Load sample analysis</button></div>
 <div class="hint"><b>Demo data:</b> Your entered prices are tested against an illustrative 90-day sample history, not the named product. SaleCheck does not yet look up products or retrieve live retailer prices.</div>
+<div class="sectionhead" style="margin:24px 0 10px"><h2 style="font-size:16px">Example deals to check</h2><span>Illustrative prices · Select to load a demo</span></div>
+<div class="how" style="grid-template-columns:repeat(2,1fr)">
+ <article class="card"><div class="step">30% OFF · EXAMPLE DEAL</div><h3>Coffee maker</h3><p>Example current price $69.99 · Example reference price $99.99</p><button class="btn secondary" type="button" data-product="Coffee maker" data-current="69.99" data-reference="99.99">Analyze coffee maker</button></article>
+ <article class="card"><div class="step">25% OFF · EXAMPLE DEAL</div><h3>Headphones</h3><p>Example current price $59.99 · Example reference price $79.99</p><button class="btn secondary" type="button" data-product="Headphones" data-current="59.99" data-reference="79.99">Analyze headphones</button></article>
+</div>
+<p class="hint">The example dollar amounts are placeholders chosen to illustrate the stated discount percentages; they are not verified offers or retailer prices.</p>
 </section>
 <section class="results show" id="results" aria-live="polite">
 <div class="grid">
@@ -107,6 +113,12 @@ function drawChart(now,ref){
 }
 document.getElementById('check').addEventListener('click',analyze);
 document.getElementById('sample').addEventListener('click',()=>{document.getElementById('product').value='Digital Air Fryer';document.getElementById('current').value='89.99';document.getElementById('compare').value='149.99';analyze()});
+document.querySelectorAll('[data-product]').forEach(button=>button.addEventListener('click',()=>{
+ document.getElementById('product').value=button.dataset.product;
+ document.getElementById('current').value=button.dataset.current;
+ document.getElementById('compare').value=button.dataset.reference;
+ analyze();
+}));
 analyze();
 </script>
 </body></html>
