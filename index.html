@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SaleCheck — Is this sale real?</title>
+<style>
+:root{--navy:#132746;--blue:#2864e8;--blue2:#eaf1ff;--ink:#18243a;--muted:#68758a;--line:#e5eaf1;--bg:#f5f7fb;--green:#087f63;--greenbg:#e8f7f1;--red:#b8323a;--redbg:#fff0f0;--amber:#986314;--amberbg:#fff7e6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.shell{max-width:1120px;margin:auto;padding:30px 22px 60px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px}.brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:750;color:var(--navy)}.brandmark{width:34px;height:34px;border-radius:11px;background:var(--blue);color:white;display:grid;place-items:center;font-weight:800}.topnote{color:var(--muted);font-size:13px}
+.hero{background:white;border:1px solid var(--line);border-radius:24px;padding:34px;box-shadow:0 8px 28px #19345a0b}.eyebrow{font-size:12px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}h1{font-size:clamp(30px,4vw,44px);line-height:1.1;letter-spacing:-.04em;margin:9px 0 8px;color:var(--navy)}.sub{color:var(--muted);margin:0 0 27px}
+.inputgrid{display:grid;grid-template-columns:1.5fr .8fr .8fr;gap:13px}.field label{display:block;font-size:12px;font-weight:700;color:#536178;margin:0 0 7px}.field input{width:100%;height:48px;border:1px solid #dbe2ec;border-radius:12px;padding:0 14px;font:inherit;color:var(--ink);outline:none;background:#fff}.field input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2864e81a}.actions{display:flex;gap:12px;align-items:center;margin-top:17px;flex-wrap:wrap}.btn{border:0;border-radius:12px;padding:13px 20px;font:700 14px inherit;cursor:pointer;transition:.15s}.primary{background:var(--blue);color:white;box-shadow:0 5px 12px #2864e82b}.primary:hover{background:#1d55ce;transform:translateY(-1px)}.secondary{background:white;color:var(--navy);border:1px solid var(--line)}.hint{font-size:12px;color:var(--muted);margin-top:12px}.demo{color:var(--blue);background:none;border:0;padding:0;font:700 13px inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.results{display:none;margin-top:22px}.results.show{display:block}.grid{display:grid;grid-template-columns:1fr 1.25fr;gap:18px}.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 6px 20px #19345a08}.resulthead{display:flex;justify-content:space-between;gap:15px;align-items:flex-start}.productname{font-size:13px;color:var(--muted);margin-bottom:8px}.price{font-size:44px;font-weight:800;letter-spacing:-.05em;color:var(--navy);line-height:1.05}.old{font-size:15px;color:#8a94a4;text-decoration:line-through;margin:8px 0}.pill{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:7px 11px;font-size:12px;font-weight:800}.pill.red{background:var(--redbg);color:var(--red)}.pill.green{background:var(--greenbg);color:var(--green)}.pill.amber{background:var(--amberbg);color:var(--amber)}.discount{font-size:13px;color:var(--muted);margin-top:10px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:23px}.metric{background:#f7f9fc;border-radius:13px;padding:12px}.metric strong{display:block;font-size:20px;color:var(--navy)}.metric span{font-size:11px;color:var(--muted)}
+.cardtitle{font-size:16px;font-weight:800;color:var(--navy);margin:0 0 4px}.muted{color:var(--muted);font-size:12px}.chartwrap{margin-top:18px}.chart{width:100%;height:auto;display:block;overflow:visible}.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-top:8px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--blue)}.dot.gray{background:#9aa6b7}
+.explain{margin-top:18px}.explain-top{display:flex;gap:12px;align-items:flex-start}.icon{width:38px;height:38px;border-radius:12px;background:var(--blue2);color:var(--blue);display:grid;place-items:center;font-size:19px;flex:none}.explain h2{font-size:19px;letter-spacing:-.02em;margin:0 0 4px;color:var(--navy)}.explain p{margin:0;color:#4f5e73}.evidence{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}.evidence div{background:#f7f9fc;padding:13px;border-radius:12px}.evidence b{display:block;font-size:18px;color:var(--navy)}.evidence span{font-size:11px;color:var(--muted)}
+.bottomline{margin-top:16px;border-radius:13px;background:#edf3ff;padding:15px 17px;color:#203d76;font-size:13px}.bottomline b{color:#14346f}
+.disclaimer{margin-top:18px;padding:14px 16px;border:1px dashed #d7dee9;border-radius:13px;color:#697589;font-size:11px;line-height:1.55}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:28px 0 12px}.sectionhead h2{font-size:20px;color:var(--navy);margin:0}.sectionhead span{font-size:12px;color:var(--muted)}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.how .card{padding:18px}.step{font-size:11px;font-weight:800;color:var(--blue);letter-spacing:.1em}.how h3{font-size:14px;margin:7px 0 4px;color:var(--navy)}.how p{font-size:12px;color:var(--muted);margin:0}
+footer{margin-top:28px;text-align:center;color:#8b96a7;font-size:11px}
+@media(max-width:760px){.shell{padding:18px 13px 40px}.hero{padding:23px 18px}.inputgrid{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(3,1fr)}.evidence{grid-template-columns:1fr}.how{grid-template-columns:1fr}.topnote{display:none}.card{padding:19px}.price{font-size:39px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top"><div class="brand"><div class="brandmark">✓</div>SaleCheck</div><div class="topnote">Independent price-history analysis · Consumer-first shopping</div></header>
+<section class="hero">
+<div class="eyebrow">Shop smarter</div><h1>Is this sale real?</h1><p class="sub">Check the price history before you buy. See what the discount label leaves out.</p>
+<div class="inputgrid">
+ <div class="field"><label for="product">Product name or product link</label><input id="product" placeholder="Paste a product link or enter a name" value="Digital Air Fryer"></div>
+ <div class="field"><label for="current">Current price ($)</label><input id="current" type="number" min="0" step=".01" value="89.99"></div>
+ <div class="field"><label for="compare">Advertised original price ($)</label><input id="compare" type="number" min="0" step=".01" value="149.99"></div>
+</div>
+<div class="actions"><button class="btn primary" id="check">Check this sale <span aria-hidden="true">→</span></button><button class="btn secondary" id="sample">Load sample analysis</button></div>
+<div class="hint">For this prototype, enter prices manually or load the sample. Live retailer price retrieval is not connected.</div>
+</section>
+<section class="results show" id="results" aria-live="polite">
+<div class="grid">
+ <article class="card">
+  <div class="resulthead"><div><div class="productname" id="productOut">Digital Air Fryer</div><div class="price" id="priceOut">$89.99</div><div class="old" id="compareOut">$149.99 advertised price</div></div><div id="verdict" class="pill red">⚠ Likely misleading</div></div>
+  <div class="discount" id="discountOut">Advertised savings: 40% off</div>
+  <div class="metrics">
+   <div class="metric"><strong id="median">$89.99</strong><span>90-day median</span></div>
+   <div class="metric"><strong id="lowest">$79.99</strong><span>90-day low</span></div>
+   <div class="metric"><strong id="days">82%</strong><span>Days at/below now</span></div>
+  </div>
+ </article>
+ <article class="card">
+  <h2 class="cardtitle">90-day price history</h2><div class="muted">Illustrative daily price trend for the sample product</div>
+  <div class="chartwrap"><svg id="chart" class="chart" viewBox="0 0 620 260" role="img" aria-label="Historical product price chart"></svg></div>
+  <div class="legend"><span><i class="dot"></i>Observed price</span><span><i class="dot gray"></i>Advertised original price</span></div>
+ </article>
+</div>
+<article class="card explain">
+ <div class="explain-top"><div class="icon">ⓘ</div><div><h2 id="explainTitle">Why this sale may be misleading</h2><p id="explainText">The advertised discount is measured against a price that appears to have been unusually high and short-lived.</p></div></div>
+ <div class="evidence">
+  <div><b id="e1">82%</b><span>of tracked days were at or below today's price</span></div>
+  <div><b id="e2">5 days</b><span>at the advertised original price</span></div>
+  <div><b id="e3">$89.99</b><span>historical median price</span></div>
+ </div>
+ <div class="bottomline" id="bottomline"><b>Bottom line:</b> The current price is close to the usual price. The “40% off” label may exaggerate the savings rather than represent an unusually good deal.</div>
+</article>
+<div class="disclaimer"><b>Data transparency:</b> This demo uses illustrative sample history, not verified retailer records. A production version should identify the product/SKU, collect timestamped prices from reliable sources, show data coverage and source attribution, and label missing or estimated periods. “Misleading” is an analytical signal, not a legal finding.</div>
+</section>
+<div class="sectionhead"><h2>How SaleCheck evaluates a deal</h2><span>Evidence, not just a discount badge</span></div>
+<section class="how">
+ <article class="card"><div class="step">01 · HISTORY</div><h3>Compare against real past prices</h3><p>Review daily price observations across 30, 90, and 365 days where available.</p></article>
+ <article class="card"><div class="step">02 · CONTEXT</div><h3>Test the reference price</h3><p>Check how often the product actually sold near the advertised “original” price.</p></article>
+ <article class="card"><div class="step">03 · EXPLAIN</div><h3>Show the shopper why</h3><p>Summarize the median, lowest price, time at each price, and the size of the claimed discount.</p></article>
+</section>
+<footer>SaleCheck prototype · Sample data only · No retailer affiliation</footer>
+</div>
+<script>
+const sample = (()=>{let a=[];for(let i=0;i<90;i++){let p= i<57?79.99:(i<63?149.99:(i<70?89.99:84.99)); if(i===70||i===71||i===72)p=79.99; a.push({day:i,price:p});}return a;})();
+const money=n=>'$'+Number(n).toFixed(2);
+function analyze(){
+ const name=document.getElementById('product').value.trim()||'Product';
+ const now=Number(document.getElementById('current').value), ref=Number(document.getElementById('compare').value);
+ if(!(now>0)||!(ref>0)){alert('Enter a current price and advertised original price greater than zero.');return}
+ const vals=sample.map(x=>x.price), sorted=[...vals].sort((a,b)=>a-b), median=sorted[Math.floor(sorted.length/2)], low=Math.min(...vals);
+ const daysBelow=vals.filter(v=>v<=now).length, daysRef=vals.filter(v=>v>=ref*.98).length;
+ const pct=Math.round(daysBelow/vals.length*100), discount=Math.round((1-now/ref)*100);
+ const refRare=daysRef<=9, nowUsual=Math.abs(now-median)<=Math.max(5,median*.08), good=now<low+Math.max(2,low*.04)&&!refRare;
+ let verdict,title,desc,bottom,cls;
+ if(good){verdict='✓ Strong historical deal';cls='green';title='Why this looks like a real deal';desc=`At ${money(now)}, the current price is at or near the lowest level in the sample history. It is meaningfully below the historical median of ${money(median)}.`;bottom=`The current price is unusually low relative to this sample history. The advertised discount is supported by the price trend, although the retailer’s reference price still needs verification.`}
+ else if(refRare||nowUsual||pct>=65){verdict='⚠ Likely misleading';cls='red';title='Why this sale may be misleading';desc=`The advertised ${money(ref)} reference price appears ${refRare?'rare in the 90-day history': 'higher than the product’s typical selling price'}. The current price of ${money(now)} is ${nowUsual?'close to':'not far from'} the historical median of ${money(median)}.`;bottom=`The “${discount}% off” claim may overstate the deal. The current price is close to the usual price, and the advertised reference price was seen on only ${daysRef} of 90 tracked days.`}
+ else {verdict='? Not enough evidence';cls='amber';title='What the available history tells us';desc=`The history does not clearly confirm a strong deal or a misleading reference price. The median is ${money(median)}, and the advertised price appeared on ${daysRef} tracked days.`;bottom='The evidence is mixed. Compare other retailers and wait for more price observations before relying on the discount label.'}
+ document.getElementById('productOut').textContent=name;document.getElementById('priceOut').textContent=money(now);document.getElementById('compareOut').textContent=money(ref)+' advertised price';
+ const v=document.getElementById('verdict');v.textContent=verdict;v.className='pill '+cls;
+ document.getElementById('discountOut').textContent='Advertised savings: '+(discount>0?discount+'% off':'No discount versus reference price');
+ document.getElementById('median').textContent=money(median);document.getElementById('lowest').textContent=money(low);document.getElementById('days').textContent=pct+'%';
+ document.getElementById('explainTitle').textContent=title;document.getElementById('explainText').textContent=desc;
+ document.getElementById('e1').textContent=pct+'%';document.getElementById('e2').textContent=daysRef+' days';document.getElementById('e3').textContent=money(median);
+ document.getElementById('bottomline').innerHTML='<b>Bottom line:</b> '+bottom;
+ drawChart(now,ref);
+ document.getElementById('results').classList.add('show');
+}
+function drawChart(now,ref){
+ const svg=document.getElementById('chart'), W=620,H=260,L=55,R=12,T=18,B=36, max=Math.max(160,ref*1.12), min=40;
+ const x=i=>L+i/89*(W-L-R), y=p=>T+(max-p)/(max-min)*(H-T-B);
+ let html='';
+ [50,100,150].forEach(v=>{html+=`<line x1="${L}" y1="${y(v)}" x2="${W-R}" y2="${y(v)}" stroke="#e4e9f0" stroke-width="1"/><text x="${L-10}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="#718096">$${v}</text>`});
+ const path=sample.map((d,i)=>(i?'L':'M')+x(i).toFixed(1)+','+y(d.price).toFixed(1)).join(' ');
+ html+=`<line x1="${L}" y1="${y(ref)}" x2="${W-R}" y2="${y(ref)}" stroke="#9aa6b7" stroke-dasharray="5 5"/><path d="${path}" fill="none" stroke="#2864e8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
+ html+=`<line x1="${L}" y1="${H-B}" x2="${W-R}" y2="${H-B}" stroke="#cfd7e2"/><text x="${L}" y="${H-9}" font-size="11" fill="#718096">90 days ago</text><text x="${W-R}" y="${H-9}" text-anchor="end" font-size="11" fill="#718096">Today</text>`;
+ html+=`<text x="${W-R}" y="${Math.max(13,y(ref)-8)}" text-anchor="end" font-size="11" fill="#758195">Advertised ${money(ref)}</text>`;
+ svg.innerHTML=html;
+}
+document.getElementById('check').addEventListener('click',analyze);
+document.getElementById('sample').addEventListener('click',()=>{document.getElementById('product').value='Digital Air Fryer';document.getElementById('current').value='89.99';document.getElementById('compare').value='149.99';analyze()});
+analyze();
+</script>
+</body></html>
